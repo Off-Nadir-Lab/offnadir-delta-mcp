@@ -14,7 +14,7 @@
  * to the remote server with the caller's OFFNADIR_DELTA_API_KEY (see index.ts).
  */
 
-// Generated for Off-Nadir Delta MCP 6.4.0.
+// Generated for Off-Nadir Delta MCP 6.5.0.
 
 export const TOOLS = [
   {
@@ -517,7 +517,10 @@ export const TOOLS = [
           "enum": [
             "damage_assessment",
             "flood_mapping",
-            "wildfire_assessment"
+            "wildfire_assessment",
+            "vessel_presence",
+            "maritime_search",
+            "oil_spill"
           ],
           "description": "What the imagery must establish — decides the lead collection and cloud gating."
         },
@@ -2143,7 +2146,7 @@ export const TOOLS = [
   },
   {
     "name": "get_vessel",
-    "description": "Where a warship was reported in the last 30 days (official releases, U.S. Navy imagery), by vessel_key or the vessels an event names. **`line` joins observed points in date order — not the route sailed.** With neither: the roster — each observed ship's latest report and the ships not observed for 14+ days, counted against ships observed since the window start (not the full fleet). Positions are where it was reported, not where it is now. Plan-dependent: see `plan_lock`.",
+    "description": "Where a warship was reported in the last 30 days (official releases, U.S. Navy imagery), by vessel_key or the vessels an event names. **`line` joins observed points in date order — not the route sailed.** With neither: the roster — each observed ship's latest report and the ships not observed for 14+ days, counted against ships observed since the window start (not the full fleet). Positions are where it was reported, not where it is now. `kind` aircraft / ground_unit does the same for aircraft types and named ground units over 90 days: `asset_key` (from the roster or an event) gives the activity log, `event_id` the ones an event names, neither the roster. **A row is one event naming the type or unit, not a sortie or an airframe**; each row carries the reports that named it. Plan-dependent: see `plan_lock`.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2153,11 +2156,28 @@ export const TOOLS = [
         },
         "event_id": {
           "type": "string",
-          "description": "Or an event id: the vessels it names."
+          "description": "Or an event id: the vessels (or, with kind, the aircraft or units) it names."
         },
         "navy": {
           "type": "string",
-          "description": "Roster only (no vessel_key / event_id): one navy, e.g. CN, RU, US."
+          "description": "Ship roster only (no key / event_id): one navy, e.g. CN, RU, US."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "vessel",
+            "aircraft",
+            "ground_unit"
+          ],
+          "description": "What to look up; default vessel."
+        },
+        "asset_key": {
+          "type": "string",
+          "description": "Aircraft type or ground unit, e.g. air:RU:TU-95."
+        },
+        "country": {
+          "type": "string",
+          "description": "Aircraft / ground-unit roster only: operating country, e.g. RU."
         }
       }
     },
@@ -2171,10 +2191,22 @@ export const TOOLS = [
         "basis": {
           "type": "string"
         },
+        "kind": {
+          "type": "string"
+        },
         "vessel": {
           "type": "object"
         },
         "vessels": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "asset": {
+          "type": "object"
+        },
+        "assets": {
           "type": "array",
           "items": {
             "type": "object"
