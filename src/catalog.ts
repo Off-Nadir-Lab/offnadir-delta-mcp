@@ -14,7 +14,7 @@
  * to the remote server with the caller's OFFNADIR_DELTA_API_KEY (see index.ts).
  */
 
-// Generated for Off-Nadir Delta MCP 6.5.0.
+// Generated for Off-Nadir Delta MCP 6.6.0.
 
 export const TOOLS = [
   {
@@ -504,7 +504,7 @@ export const TOOLS = [
   },
   {
     "name": "plan_event_imagery",
-    "description": "The deterministic imagery plan for ONE event: checks sentinel-1-grd (SAR, the only look that survives cloud and night) and sentinel-2-l2a exactly once each — plus NISAR L-band for flood_mapping (water under tall vegetation) — against the event footprint and a pre/post window. **A VHR recommendation never invalidates what the free catalog showed.**",
+    "description": "The deterministic imagery plan for ONE event: checks sentinel-1-grd (SAR, the only look that survives cloud and night) and sentinel-2-l2a exactly once each — plus NISAR L-band for flood_mapping (water under tall vegetation) — against the event footprint and a pre/post window. **A VHR recommendation never invalidates what the free catalog showed.** Per step, usable_count is footprint and quality only — it does NOT look at timing; comparison (ready / pre_only / post_only / same_day_unknown / none), by_timing and availability (catalog_available … analysis_ready, each true / false / 'unknown'; analyzed and evidence_confirmed are always false — a plan reads metadata, not pixels) say whether a before/after look exists.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -534,7 +534,7 @@ export const TOOLS = [
             "individual_structures",
             "area_extent"
           ],
-          "description": "Optional. individual_structures = judge each building or vehicle (needs sub-metre: VHR recommended); area_extent = how far the event reaches (the free catalog covers it). Overrides the event record for the VHR call."
+          "description": "Optional. individual_structures = judge each building or vehicle (needs sub-metre: VHR recommended); area_extent = how far the event reaches (the free catalog covers it). Overrides the event record for the VHR call, unless the event is confirmed to leave no visible mark (Impossible with GEOINT readiness E)."
         }
       },
       "required": [
@@ -1286,7 +1286,7 @@ export const TOOLS = [
   },
   {
     "name": "query_developments",
-    "description": "What actually CHANGED about the events in an area, not which articles are new. Each change is labelled `world` (the event's own state moved), `measurement` (what we can see moved) or `interpretation` (the same reports re-processed — revised rules, a re-read — not new reporting). Plan-dependent values say so (`locked_by`).",
+    "description": "What actually CHANGED about the events in an area, not which articles are new. Each change is labelled `world` (the event's own state moved), `measurement` (what we can see moved) or `interpretation` (the same reports re-processed — revised rules, a re-read — or a value only restated by later reports; not a change in the event). Plan-dependent values say so (`locked_by`).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1336,6 +1336,7 @@ export const TOOLS = [
               "location_point",
               "means_reported",
               "member_count",
+              "restoration",
               "stage",
               "target_effect",
               "target_status",
