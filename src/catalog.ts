@@ -14,7 +14,7 @@
  * to the remote server with the caller's OFFNADIR_DELTA_API_KEY (see index.ts).
  */
 
-// Generated for Off-Nadir Delta MCP 6.6.0.
+// Generated for Off-Nadir Delta MCP 6.7.0.
 
 export const TOOLS = [
   {
@@ -400,7 +400,8 @@ export const TOOLS = [
             "sentinel-1-grd",
             "sentinel-1-rtc",
             "sentinel-2-l2a",
-            "NISAR_L2_GCOV_PROVISIONAL_V1"
+            "NISAR_L2_GCOV_PROVISIONAL_V1",
+            "landsat-c2-l2"
           ],
           "description": "Catalog collection. Default sentinel-2-l2a."
         },
@@ -434,6 +435,35 @@ export const TOOLS = [
           "maxItems": 4,
           "description": "[minLon,minLat,maxLon,maxLat]. Drives intersects_event_aoi / coverage_ratio."
         },
+        "eventPoints": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Your label for the place (e.g. a town name). Default p1, p2…"
+              },
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "required": [
+              "lat",
+              "lon"
+            ]
+          },
+          "description": "Up to 10 places inside bbox, checked in one call: each scene gets point_coverage[] (covers, and Sentinel-2 cloud within ~5 km of the place), meta.points the clearest covering scene per place."
+        },
         "eventTimestamp": {
           "type": "string",
           "description": "ISO 8601 event time — promotes same-day scenes to pre/post."
@@ -442,7 +472,7 @@ export const TOOLS = [
           "type": "number",
           "minimum": 0,
           "maximum": 100,
-          "description": "Sentinel-2 only: max cloud cover %."
+          "description": "Optical only (sentinel-2-l2a, landsat-c2-l2): max cloud cover %."
         },
         "limit": {
           "type": "integer",
