@@ -1,7 +1,7 @@
 {
   "name": "offnadir-delta-mcp",
-  "version": "6.7.0",
-  "description": "Local (stdio) MCP server for Off-Nadir Delta — live, geolocated world-event intelligence, a Daily World Brief, satellite-imagery search, and an OSINT/GEOINT analyst. Forwards to the hosted server with your API key.",
+  "version": "6.8.0",
+  "description": "Local (stdio) MCP server for Off-Nadir Delta, an AI-ready OSINT and satellite GEOINT platform: evidence for the next decision. Forwards to the hosted server with your API key.",
   "type": "module",
   "bin": {
     "offnadir-delta-mcp": "dist/index.js"

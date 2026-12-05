@@ -14,7 +14,7 @@
  * to the remote server with the caller's OFFNADIR_DELTA_API_KEY (see index.ts).
  */
 
-// Generated for Off-Nadir Delta MCP 6.7.0.
+// Generated for Off-Nadir Delta MCP 6.8.0.
 
 export const TOOLS = [
   {
@@ -325,7 +325,7 @@ export const TOOLS = [
   },
   {
     "name": "get_usage",
-    "description": "The calling key's remaining token balance and plan capabilities. Pre-flight a metered call with it.",
+    "description": "The calling key's remaining token balance and plan capabilities. Call it when the balance decides what you do next (before a long run of metered calls, or after a refusal), not before every call.",
     "inputSchema": {
       "type": "object",
       "properties": {}
@@ -1427,13 +1427,16 @@ export const TOOLS = [
   },
   {
     "name": "get_event_thread",
-    "description": "One event end to end: state plus every change in order — the \"new event or update\" distinction a feed cannot make. `occurred_at_basis` distinguishes stated, absent and never measured. `sequence`: an event made of several incidents lists them (each with its geoint_level; highest_geoint_level is the highest, never a sum); an incident lists its parent and siblings. `part_of`: separately reported events recorded as one incident within a broader event (`broader`) or as the incidents within this one (`parts`) — do not add the casualties of a part to its broader event. `measured_same_place`: measurements recorded at the same place close in time (a heat source, a transit change, SO2, a quake or cyclone) — the same place, not a confirmation or a cause. `river_gauges` (U.S. floods): active stream gauges near the point, with distance and page — which to read, not readings. `declarations` (U.S. natural disasters): FEMA declarations for the event's counties overlapping the event, with the counties checked and when; state ones not checked. `official_alerts` (U.S./Canada; Japan volcanoes): national weather service alerts for the area as issued, with the window; state agencies not checked. `copernicus_ems` (natural disasters, any country): Copernicus EMS Rapid Mapping activations whose mapped area covers or is near the point — code, page, extent and damage products; empty means none known. `disaster_charter` (natural disasters): International Charter activations, same country, hazard and time — id, type, time, requester, product titles, page; by country, not area. `emergency_imagery` (a named storm in the title): NOAA NGS aerial imagery page for the storm name and year, flight dates, terms; by name, not area. `jma_quake` (Japan earthquakes): JMA EventID, origin, hypocentre, magnitude and intensity_url — the JMA information giving seismic intensity by municipality code (not copied). `road_inventory` (U.S. natural disasters): NBI bridges and HPMS roads within 5 km as FHWA recorded them (functional class, record link); not damage sites, no ER/PA call. `outage_lists`: a power utility the reporting names as affected (BC Hydro, Chubu Electric Power Grid): its outage list page and lookup key (municipality); the list is not read. `emergency_orders`: evacuation orders, shelter-in-place, emergencies, curfews, closures and water advisories the reporting mentioned — kind, in force or lifted, article, names, issuer named, `spans` per kind (report times); B.C. adds EmergencyInfoBC. A mention is not a confirmation. `jwc_listed_areas`: whether the point is in a Joint War Committee listed area, with the circular. `admin_code` (Japan): MIC local government code the place name names (by name, not point), table version. Plan-dependent: see `locked_by`, `plan_lock`.",
+    "description": "One event end to end: state plus every change in order — the \"new event or update\" distinction a feed cannot make. `occurred_at_basis` distinguishes stated, absent and never measured. `sequence`: an event made of several incidents lists them (each with its geoint_level; highest_geoint_level is the highest, never a sum); an incident lists its parent and siblings. `part_of`: separately reported events recorded as one incident within a broader event (`broader`) or as the incidents within this one (`parts`) — do not add the casualties of a part to its broader event. `measured_same_place`: measurements recorded at the same place close in time (a heat source, a transit change, SO2, a quake or cyclone) — the same place, not a confirmation or a cause. `river_gauges` (U.S. floods): active stream gauges near the point (distance, page) — which to read, not readings. `declarations` (U.S. natural disasters): FEMA declarations for the event's counties overlapping the event, with the counties checked and when; state ones not checked. `official_alerts` (U.S./Canada; Japan volcanoes): national weather service alerts as issued, with the window; state agencies not checked. `copernicus_ems` (natural disasters): Copernicus EMS Rapid Mapping activations covering or near the point — code, page, extent, damage products; empty = none known. `disaster_charter` (natural disasters): International Charter activations, same country, hazard and time — id, type, time, requester, product titles, page; by country, not area. `emergency_imagery` (a named storm in the title): NOAA NGS aerial imagery page for the storm name and year, flight dates, terms; by name, not area. `jma_quake` (Japan earthquakes): JMA EventID, origin, hypocentre, magnitude and intensity_url — JMA's intensity by municipality code (not copied). `road_inventory` (U.S. natural disasters): NBI bridges and HPMS roads within 5 km as FHWA recorded them (functional class, record link); not damage sites, no ER/PA call. `outage_lists`: a power utility the reporting names as affected (BC Hydro, Chubu Electric Power Grid): its outage list page and lookup key (municipality); the list is not read. `emergency_orders`: evacuation orders, shelter-in-place, emergencies, curfews, closures and water advisories the reporting mentioned — kind, in force or lifted, article, names, issuer named, `spans` per kind (report times); B.C. adds EmergencyInfoBC. A mention is not a confirmation. `jwc_listed_areas`: whether the point is in a Joint War Committee listed area, with the circular. `admin_code` (Japan): MIC local government code the place name names (by name, not point), table version. Plan-dependent: `locked_by`, `plan_lock`. `asOf`: the event as it stood then (date-range plans; facts stay today's — as_of_note).",
     "inputSchema": {
       "type": "object",
       "properties": {
         "event_id": {
           "type": "string",
           "description": "Event id (UUID). A folded id resolves to its event; merged_from_request says so."
+        },
+        "asOf": {
+          "type": "string"
         }
       },
       "required": [

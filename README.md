@@ -9,14 +9,14 @@
 
 # Off-Nadir Delta MCP
 
-**From first signal to satellite evidence.** Give an AI agent a live intelligence workflow:
+**Off-Nadir Delta is an AI-ready OSINT and satellite GEOINT platform: evidence for the next decision.** Give an AI agent a live intelligence workflow:
 discover an event, verify the reporting, identify what evidence is missing, determine whether a
 satellite can actually resolve it, and produce a collection-ready plan.
 
 Real-time event and geospatial intelligence for OSINT, geopolitical risk, and GEOINT work —
 source-linked, geolocated, and current, not a training snapshot.
 
-`23` tools · MCP server version `6.7.0` · [full reference](https://offnadir-delta.com/docs/mcp)
+`23` tools · MCP server version `6.8.0` · [full reference](https://offnadir-delta.com/docs/mcp)
 
 ## What it does
 
@@ -141,7 +141,7 @@ Stand up continuous coverage and be told only when the answer changes. Creating 
 
 ### Account
 
-Pre-flight your token balance before a metered call.
+Your token balance and what your plan opens, when the balance decides the next step.
 
 | Tool | What it does | Cost |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ you never have to trust a number in a README. Free tools never touch the balance
 `get_analyst_job` (free — the run is charged once, on completion). Most questions finish in
 ~30–90s; a brief with satellite-imagery lookups or many sources can take 2–3 minutes.
 
-**API and MCP access.** Available on every plan, including Free. Calls are metered on your token balance, and what each call returns follows your plan — a call your plan does not open says which plan does. Call `get_usage` (free) to pre-flight. Current limits and package prices:
+**API and MCP access.** Available on every plan, including Free. Calls are metered on your token balance, and what each call returns follows your plan — a call your plan does not open says which plan does. Call `get_usage` (free) when the balance decides your next step; a call the balance cannot cover is refused without a charge. Current limits and package prices:
 [offnadir-delta.com/pricing](https://offnadir-delta.com/pricing).
 
 ## Authentication
