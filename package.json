@@ -1,6 +1,6 @@
 {
   "name": "offnadir-delta-mcp",
-  "version": "6.8.0",
+  "version": "6.9.0",
   "description": "Local (stdio) MCP server for Off-Nadir Delta, an AI-ready OSINT and satellite GEOINT platform: evidence for the next decision. Forwards to the hosted server with your API key.",
   "type": "module",
   "bin": {

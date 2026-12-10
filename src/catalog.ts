@@ -14,7 +14,7 @@
  * to the remote server with the caller's OFFNADIR_DELTA_API_KEY (see index.ts).
  */
 
-// Generated for Off-Nadir Delta MCP 6.8.0.
+// Generated for Off-Nadir Delta MCP 6.9.0.
 
 export const TOOLS = [
   {
@@ -81,7 +81,7 @@ export const TOOLS = [
         },
         "q": {
           "type": "string",
-          "description": "Text search: all words; \"phrase\"; -exclude."
+          "description": "All words; \"phrase\"; -exclude; a OR b=either."
         },
         "stages": {
           "type": "array",
@@ -111,7 +111,7 @@ export const TOOLS = [
             3,
             5
           ],
-          "description": "Publishers >= this."
+          "description": "Outlets >= this."
         },
         "markets": {
           "type": "array",
@@ -910,6 +910,13 @@ export const TOOLS = [
                 "insufficient-detail"
               ]
             },
+            "observability_by_purpose": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "Per analysis purpose: { status, reason, timing_constraint } (same as query_signals collection.observability_by_purpose)."
+            },
             "quality_status": {
               "type": "string",
               "description": "Cross-field consistency verdict for the signal row."
@@ -1316,7 +1323,7 @@ export const TOOLS = [
   },
   {
     "name": "query_developments",
-    "description": "What actually CHANGED about the events in an area, not which articles are new. Each change is labelled `world` (the event's own state moved), `measurement` (what we can see moved) or `interpretation` (the same reports re-processed — revised rules, a re-read — or a value only restated by later reports; not a change in the event). Plan-dependent values say so (`locked_by`).",
+    "description": "What actually CHANGED about the events in an area, not which articles are new. Each change is labelled `world` (the event's own state moved), `measurement` (what we can see moved), `interpretation` (the same reports re-processed — revised rules, a re-read — or a value only restated by later reports; not a change in the event) or `reporting` (the value moved because reports joined or left the event; not established as a change in the event). Plan-dependent values say so (`locked_by`).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1480,6 +1487,12 @@ export const TOOLS = [
             "type": "object"
           }
         },
+        "rfi_ships": {
+          "type": "object"
+        },
+        "nav_warnings": {
+          "type": "object"
+        },
         "river_gauges": {
           "type": "object"
         },
@@ -1607,7 +1620,8 @@ export const TOOLS = [
             "new_imagery",
             "standing_order",
             "sequence_incident",
-            "vessel_observed"
+            "vessel_observed",
+            "route_trigger"
           ]
         },
         "watch_id": {
@@ -2117,7 +2131,7 @@ export const TOOLS = [
   },
   {
     "name": "get_related_events",
-    "description": "The relations recorded for one event: others at the same registry facility, naming the same place, or stored as the same campaign, each saying what is shared; plus reports merged into it. Merely-nearby events are not relations and are not returned. Plan-dependent: see `plan_lock`.",
+    "description": "The relations recorded for one event: others at the same registry facility, naming the same place, or stored as related when processed (with the reason in `basis`), each saying what is shared; plus reports merged into it. Merely-nearby events are not relations and are not returned. Plan-dependent: see `plan_lock`.",
     "inputSchema": {
       "type": "object",
       "properties": {
