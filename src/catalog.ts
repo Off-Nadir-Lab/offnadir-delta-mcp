@@ -14,7 +14,7 @@
  * to the remote server with the caller's OFFNADIR_DELTA_API_KEY (see index.ts).
  */
 
-// Generated for Off-Nadir Delta MCP 6.9.0.
+// Generated for Off-Nadir Delta MCP 6.10.0.
 
 export const TOOLS = [
   {
@@ -306,7 +306,11 @@ export const TOOLS = [
       "type": "object",
       "properties": {
         "brief": {
-          "type": "object"
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Null when no brief was published for the date or period (status says unavailable)."
         },
         "freshness": {
           "type": "object",
