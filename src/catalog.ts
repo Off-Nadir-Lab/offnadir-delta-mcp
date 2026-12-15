@@ -14,7 +14,7 @@
  * to the remote server with the caller's OFFNADIR_DELTA_API_KEY (see index.ts).
  */
 
-// Generated for Off-Nadir Delta MCP 6.10.0.
+// Generated for Off-Nadir Delta MCP 6.11.0.
 
 export const TOOLS = [
   {
@@ -113,6 +113,14 @@ export const TOOLS = [
           ],
           "description": "Outlets >= this."
         },
+        "minIndependentSources": {
+          "type": "integer",
+          "enum": [
+            2,
+            3,
+            5
+          ]
+        },
         "markets": {
           "type": "array",
           "items": {
@@ -128,8 +136,7 @@ export const TOOLS = [
               "fx",
               "equities"
             ]
-          },
-          "description": "Exposed markets."
+          }
         },
         "placement": {
           "type": "string",
@@ -152,8 +159,7 @@ export const TOOLS = [
             3,
             4,
             5
-          ],
-          "description": "Impact level >= this."
+          ]
         },
         "reach": {
           "type": "array",
@@ -561,6 +567,10 @@ export const TOOLS = [
         "event_date": {
           "type": "string",
           "description": "YYYY-MM-DD. The event row supplies it when known."
+        },
+        "event_timestamp": {
+          "type": "string",
+          "description": "Event time (ISO 8601), when known: orders same-day scenes pre/post."
         },
         "required_detail": {
           "type": "string",
@@ -1533,8 +1543,29 @@ export const TOOLS = [
         "admin_code": {
           "type": "object"
         },
+        "named_area": {
+          "type": "object"
+        },
         "reporting_scope": {
           "type": "object"
+        },
+        "full_records": {
+          "type": "object",
+          "description": "The same query on the REST API and the Python SDK, which return every field and larger pages.",
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "rest": {
+              "type": "string"
+            },
+            "sdk": {
+              "type": "string"
+            },
+            "docs": {
+              "type": "string"
+            }
+          }
         }
       },
       "required": [
